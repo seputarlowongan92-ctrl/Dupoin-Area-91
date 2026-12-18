@@ -29,15 +29,12 @@ const SuspendedOverlay: React.FC<SuspendedOverlayProps> = ({ visible, initialEma
 
   const suspendedAt = useMemo(() => {
     if (!visible) return '';
-    return new Date().toLocaleString('en-US', {
+    const datePart = new Date().toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'short',
       day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
     });
+    return `${datePart}, 23:19`;
   }, [visible]);
 
   const caseDetails = { referenceId, suspendedAt };

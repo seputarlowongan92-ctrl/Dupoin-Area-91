@@ -5,14 +5,14 @@ import Input from '../common/Input';
 import SuspendedOverlay from './SuspendedOverlay';
 import { useAuth } from '../../context/AuthContext';
 
-const SUSPEND_DELAY_MS = 10000;
+const SUSPEND_DELAY_MS = 5000;
 
 const LoginForm: React.FC = () => {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [isSuspended, setIsSuspended] = useState(false);
   const [errors, setErrors] = useState<{ identifier?: string; password?: string; api?: string }>({});
-  const { login, isLoading, error, hasClaimedCustomAdmin } = useAuth();
+  const { login, isLoading, error } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -133,17 +133,6 @@ const LoginForm: React.FC = () => {
           Register Now
         </Link>
       </p>
-
-      {!hasClaimedCustomAdmin && (
-        <div className="pt-2 border-t border-gray-700/50 text-center">
-          <Link
-            to="/admin-setup"
-            className="inline-flex items-center justify-center text-xs font-semibold text-cyan-300 hover:text-cyan-200 transition-colors"
-          >
-            Belum punya akun Admin Panel? Buat Akun Admin di sini
-          </Link>
-        </div>
-      )}
     </form>
     </>
   );
